@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>波動チェック | Blue Star</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --gold-dim: #8a6e3e;
+    --gold-pale: rgba(201,169,110,0.12);
+    --dark: #0c0b09;
+    --dark2: #141210;
+    --dark3: #1e1a15;
+    --dark4: #2a2318;
+    --text: #e8dcc8;
+    --text-dim: #9a8a72;
+    --text-faint: #5a4e3e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Noto Serif JP', serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 0 48px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,169,110,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 90%, rgba(201,169,110,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 30% at 10% 60%, rgba(201,169,110,0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    padding: 0 16px;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ======= CARD BASE ======= */
+  .card {
+    background: linear-gradient(160deg, var(--dark3) 0%, var(--dark2) 100%);
+    border: 1px solid rgba(201,169,110,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 40%, var(--gold-light) 50%, var(--gold) 60%, transparent 100%);
+  }
+
+  /* ======= START ======= */
+  .start-card {
+    padding: 52px 40px 44px;
+    text-align: center;
+    animation: fadeInUp 0.9s ease forwards;
+  }
+
+  .logo-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  .emblem {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 32px;
+  }
+
+  .emblem svg { width: 100%; height: 100%; }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .h1-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    color: var(--gold-dim);
+    font-style: italic;
+    margin-bottom: 36px;
+  }
+
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 28px;
+  }
+
+  .intro-text {
+    font-size: 13px;
+    line-height: 2.1;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    padding: 0 8px;
+  }
+
+  .intro-note {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--text-faint);
+    margin-bottom: 40px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.1em;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 17px 32px;
+    background: transparent;
+    border: 1px solid rgba(201,169,110,0.4);
+    color: var(--gold-light);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.12), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn:hover { border-color: var(--gold); background: rgba(201,169,110,0.06); }
+  .btn:hover::after { opacity: 1; }
+
+  .btn-ghost {
+    border-color: rgba(201,169,110,0.2);
+    color: var(--text-dim);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    padding: 12px 24px;
+  }
+
+  .btn-ghost:hover { border-color: rgba(201,169,110,0.4); color: var(--text); }
+
+  /* ======= QUESTION ======= */
+  .q-card {
+    padding: 36px 36px 40px;
+    animation: fadeInUp 0.45s ease forwards;
+  }
+
+  .progress-wrap {
+    margin-bottom: 32px;
+  }
+
+  .progress-track {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .p-seg {
+    flex: 1;
+    height: 1.5px;
+    background: rgba(201,169,110,0.15);
+    transition: background 0.5s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .p-seg.done { background: rgba(201,169,110,0.5); }
+
+  .p-seg.active {
+    background: rgba(201,169,110,0.2);
+  }
+
+  .p-seg.active::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    background: var(--gold-light);
+    animation: fillBar 0.4s ease forwards;
+  }
+
+  @keyframes fillBar {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .p-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+  }
+
+  .p-pct {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+  }
+
+  .q-category {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-family: 'Cormorant Garamond', serif;
+    opacity: 0.8;
+  }
+
+  .q-text {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--text);
+    margin-bottom: 32px;
+    white-space: pre-line;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .opt {
+    background: transparent;
+    border: 1px solid rgba(201,169,110,0.15);
+    padding: 14px 18px 14px 22px;
+    color: var(--text-dim);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px;
+    line-height: 1.65;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.28s ease;
+    position: relative;
+  }
+
+  .opt::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.28s ease;
+  }
+
+  .opt:hover {
+    border-color: rgba(201,169,110,0.4);
+    color: var(--text);
+    background: rgba(201,169,110,0.04);
+    padding-left: 26px;
+  }
+
+  .opt:hover::before { transform: scaleY(1); }
+
+  .opt.selected {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    background: rgba(201,169,110,0.07);
+    padding-left: 26px;
+  }
+
+  .opt.selected::before { transform: scaleY(1); }
+
+  /* ======= LOADING ======= */
+  .loading-card {
+    padding: 64px 40px;
+    text-align: center;
+  }
+
+  .loading-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  .wave-anim {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 5px;
+    height: 30px;
+  }
+
+  .wave-bar {
+    width: 3px;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    border-radius: 2px;
+    animation: waveUp 1.4s ease infinite;
+  }
+
+  .wave-bar:nth-child(1) { animation-delay: 0s; }
+  .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+  .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+  .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+  .wave-bar:nth-child(5) { animation-delay: 0.6s; }
+  .wave-bar:nth-child(6) { animation-delay: 0.45s; }
+  .wave-bar:nth-child(7) { animation-delay: 0.3s; }
+
+  @keyframes waveUp {
+    0%, 100% { height: 6px; opacity: 0.4; }
+    50% { height: 28px; opacity: 1; }
+  }
+
+  /* ======= RESULT ======= */
+  .result-card { animation: fadeInUp 0.8s ease forwards; }
+
+  .result-top {
+    padding: 48px 40px 36px;
+    text-align: center;
+    position: relative;
+  }
+
+  .result-type-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .result-score-ring {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+
+  .result-score-ring svg { width: 100%; height: 100%; }
+
+  .score-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .score-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .score-max {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10px;
+    color: var(--gold-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .result-type-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .result-type-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    color: var(--gold-dim);
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+
+  .result-keyword-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .keyword-chip {
+    padding: 4px 12px;
+    border: 1px solid rgba(201,169,110,0.25);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .result-body {
+    padding: 0 36px 36px;
+  }
+
+  .r-section {
+    border-top: 1px solid rgba(201,169,110,0.1);
+    padding: 28px 0 0;
+    margin-bottom: 28px;
+  }
+
+  .r-section:last-child { margin-bottom: 0; }
+
+  .r-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .r-message {
+    font-size: 14px;
+    line-height: 2.1;
+    color: var(--text);
+    font-weight: 300;
+    white-space: pre-line;
+  }
+
+  .r-sub {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--text-dim);
+    margin-top: 12px;
+    white-space: pre-line;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .menu-item {
+    border: 1px solid rgba(201,169,110,0.2);
+    padding: 12px 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+  }
+
+  .menu-name {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+
+  .menu-reason {
+    font-size: 10px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .r-advice {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid rgba(201,169,110,0.15);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    white-space: pre-line;
+  }
+
+  .r-next {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--text-dim);
+    white-space: pre-line;
+  }
+
+  .result-footer {
+    padding: 28px 36px 40px;
+    border-top: 1px solid rgba(201,169,110,0.1);
+    text-align: center;
+  }
+
+  .footer-cta {
+    font-size: 12px;
+    line-height: 2;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  /* ======= ANIMATIONS ======= */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- START -->
+  <div id="screen-start" class="screen active">
+    <div class="card start-card">
+      <div class="logo-mark">Blue Star &nbsp;·&nbsp; Nagoya</div>
+      <div class="emblem">
+        <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="36" cy="36" r="34" stroke="rgba(201,169,110,0.15)" stroke-width="0.5"/>
+          <circle cx="36" cy="36" r="26" stroke="rgba(201,169,110,0.1)" stroke-width="0.5"/>
+          <polygon points="36,8 40,26 58,26 44,37 49,56 36,45 23,56 28,37 14,26 32,26" fill="none" stroke="#c9a96e" stroke-width="0.8" stroke-linejoin="round"/>
+          <circle cx="36" cy="36" r="3" fill="rgba(201,169,110,0.3)"/>
+        </svg>
+      </div>
+      <h1>心と波動の<br>セルフチェック</h1>
+      <p class="h1-sub">— Heart & Energy Diagnosis —</p>
+      <div class="divider"></div>
+      <p class="intro-text">
+        10の問いに、直感で答えてください。<br>
+        今のあなたの「波動の状態」を読み解き、<br>
+        心と体に必要なケアをお届けします。
+      </p>
+      <p class="intro-note">正しい答えはありません。<br>頭で考えず、感じたままを選んでください。</p>
+      <button class="btn" onclick="startQuiz()">診断をはじめる</button>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="screen-question" class="screen">
+    <div class="card q-card">
+      <div class="progress-wrap">
+        <div class="progress-track" id="progress-track"></div>
+        <div class="progress-label">
+          <span class="p-num" id="p-num">Q 1 / 10</span>
+          <span class="p-pct" id="p-pct">0%</span>
+        </div>
+      </div>
+      <div class="q-category" id="q-category"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options-list" id="options-list"></div>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div id="screen-loading" class="screen">
+    <div class="card loading-card">
+      <div class="loading-title">あなたの波動を読み解いています…</div>
+      <div class="wave-anim">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="screen-result" class="screen">
+    <div class="card result-card">
+      <div class="result-top">
+        <div class="result-type-label">Your Wave Type</div>
+        <div class="result-score-ring">
+          <svg viewBox="0 0 88 88">
+            <circle cx="44" cy="44" r="38" fill="none" stroke="rgba(201,169,110,0.1)" stroke-width="2"/>
+            <circle id="score-arc" cx="44" cy="44" r="38" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"
+              stroke-dasharray="239" stroke-dashoffset="239"
+              transform="rotate(-90 44 44)" style="transition: stroke-dashoffset 1.2s ease 0.3s"/>
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8a6e3e"/>
+                <stop offset="100%" stop-color="#e8d5a3"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-center">
+            <div class="score-num" id="score-num">0</div>
+            <div class="score-max">/ 40</div>
+          </div>
+        </div>
+        <div class="result-type-name" id="r-type-name"></div>
+        <div class="result-type-en" id="r-type-en"></div>
+        <div class="result-keyword-row" id="r-keywords"></div>
+      </div>
+
+      <div class="result-body">
+        <div class="r-section">
+          <div class="r-label">今のあなたへ</div>
+          <div class="r-message" id="r-message"></div>
+          <div class="r-sub" id="r-sub"></div>
+        </div>
+
+        <div class="r-section">
+          <div class="r-label">おすすめの施術</div>
+          <div class="menu-grid" id="r-menus"></div>
+        </div>
+
+        <div class="r-section">
+          <div class="r-advice" id="r-advice"></div>
+        </div>
+
+        <div class="r-section">
+          <div class="r-label">次のステップへ</div>
+          <div class="r-next" id="r-next"></div>
+        </div>
+      </div>
+
+      <div class="result-footer">
+        <div class="footer-cta">
+          ブルースターでは、あなたの「今」に寄り添う<br>
+          施術・空間・時間をご用意しています。<br>
+          気になることはお気軽にご相談ください。
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" onclick="resetQuiz()" style="flex:1">もう一度</button>
+          <button class="btn" style="flex:2;letter-spacing:0.2em;font-size:12px;" onclick="alert('LINEでのご予約・お問い合わせはこちらへ')">予約・相談する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  // --- 身体の感覚 ---
+  {
+    category: "身体の感覚",
+    text: "朝、目が覚めたとき\nどんな感覚がありますか？",
+    options: [
+      { text: "体が軽く、今日も動ける気がする", score: 4 },
+      { text: "まあまあ。特別な感覚はない", score: 3 },
+      { text: "少しだるい、もう少し眠りたかった", score: 2 },
+      { text: "体が重く、起きるのがつらい", score: 1 }
+    ]
+  },
+  {
+    category: "身体の感覚",
+    text: "最近、自分の体に\nどのくらい意識を向けていますか？",
+    options: [
+      { text: "よく気にかけている。体を大切にしてる", score: 4 },
+      { text: "たまに気になる程度", score: 3 },
+      { text: "あまり考えていなかった", score: 2 },
+      { text: "余裕がなくて、全然かまえていない", score: 1 }
+    ]
+  },
+  // --- 感情・エネルギー ---
+  {
+    category: "感情・エネルギー",
+    text: "今、「好き」「楽しい」と感じることは\nどのくらいありますか？",
+    options: [
+      { text: "たくさんある。毎日にワクワクがある", score: 4 },
+      { text: "まあまあある。普通には楽しい", score: 3 },
+      { text: "あまり思い浮かばない", score: 2 },
+      { text: "正直、何も楽しくない気がしている", score: 1 }
+    ]
+  },
+  {
+    category: "感情・エネルギー",
+    text: "最近、感情が動いた\n（嬉しい・悲しい・感動した）出来事はありましたか？",
+    options: [
+      { text: "はい、最近も何度かあった", score: 4 },
+      { text: "少しはあった", score: 3 },
+      { text: "あまり思い当たらない", score: 2 },
+      { text: "感情が動いた記憶がない、麻痺してる気がする", score: 1 }
+    ]
+  },
+  // --- 人間関係・エネルギー交換 ---
+  {
+    category: "人間関係・エネルギー交換",
+    text: "誰かと話した後、\nどんな気持ちになることが多いですか？",
+    options: [
+      { text: "元気になる。エネルギーをもらえる", score: 4 },
+      { text: "特に変わらない、ニュートラル", score: 3 },
+      { text: "少し疲れる。気を遣ってしまう", score: 2 },
+      { text: "どっと疲れる。一人になりたい", score: 1 }
+    ]
+  },
+  {
+    category: "人間関係・エネルギー交換",
+    text: "今、「この人といると安心する」と\n感じられる場所・人はありますか？",
+    options: [
+      { text: "はい、はっきりある", score: 4 },
+      { text: "なんとなくはある", score: 3 },
+      { text: "あまり思い当たらない", score: 2 },
+      { text: "今は一人でいたい、誰にも会いたくない", score: 1 }
+    ]
+  },
+  // --- 思考・自己イメージ ---
+  {
+    category: "思考・自己イメージ",
+    text: "最近、自分のことを\nどんなふうに見ていますか？",
+    options: [
+      { text: "よくやってる、自分を認めてあげられてる", score: 4 },
+      { text: "まあまあかな、普通に生きてる", score: 3 },
+      { text: "もっとできるはずなのに、と思ってしまう", score: 2 },
+      { text: "なんでこうなんだろう、と責めてしまう", score: 1 }
+    ]
+  },
+  {
+    category: "思考・自己イメージ",
+    text: "「未来のこと」を考えたとき\nどんな気持ちが湧きますか？",
+    options: [
+      { text: "ワクワクする。楽しみなことがある", score: 4 },
+      { text: "まあ、なんとかなるかな", score: 3 },
+      { text: "少し不安、イメージしにくい", score: 2 },
+      { text: "考えたくない。先が見えない", score: 1 }
+    ]
+  },
+  // --- 現在地の感覚 ---
+  {
+    category: "現在地の感覚",
+    text: "今の生活のリズムは\nどんな状態ですか？",
+    options: [
+      { text: "整っている。自分のペースで動けてる", score: 4 },
+      { text: "まあまあ。大きくは乱れていない", score: 3 },
+      { text: "少し乱れている。なんとか回してる", score: 2 },
+      { text: "乱れている。余裕がない", score: 1 }
+    ]
+  },
+  {
+    category: "現在地の感覚",
+    text: "今の自分に一言かけるとしたら\nどれが一番近いですか？",
+    options: [
+      { text: "「今、いい感じ！流れてる」", score: 4 },
+      { text: "「まあ、悪くないよ」", score: 3 },
+      { text: "「ちょっと無理してるかも…」", score: 2 },
+      { text: "「もう限界かも。助けて」", score: 1 }
+    ]
+  }
+];
+
+const results = [
+  {
+    min: 35, max: 40,
+    type: "満開波動",
+    typeEn: "Full Bloom Wave",
+    keywords: ["拡張期", "受け取り上手", "流れに乗る"],
+    message: "今のあなたは、エネルギーが満ちていて、とても美しい流れの中にいます。\n受け取ることへの抵抗が少なく、直感が冴え、動いたことが自然と形になりやすい時期です。",
+    sub: "この状態は「努力の結果」ではなく、「内側が整った結果」です。\n今の自分を認めてあげてください。何かを急いで変える必要はありません。\nただ、この波をできるだけ長く続けるために、身体の土台を整えておくことが大切です。",
+    menus: [
+      { name: "フェイシャル", reason: "輝いている今をもっと美しく" },
+      { name: "美肌再生", reason: "内側から溢れる光を引き出す" },
+      { name: "アロマリンパ", reason: "流れをさらに滑らかに整える" },
+      { name: "キャビラジオ波", reason: "体のラインも今が整えどき" }
+    ],
+    advice: "「満ちているときこそ、\n丁寧に、整えることを忘れずに。」",
+    next: "今は「与える」より「受け取る」を意識してみてください。\nあなたの存在そのものが、周りに豊かさをもたらしています。\n次のステップに向けて、ビジョンを言語化してみるのも良いタイミングです。"
+  },
+  {
+    min: 28, max: 34,
+    type: "安定波動",
+    typeEn: "Stable Wave",
+    keywords: ["土台期", "蓄積の時", "静かな強さ"],
+    message: "今のあなたは、穏やかで安定した状態にいます。\n大きな波はないけれど、それは揺るぎない土台があるということ。\nこの「普通」は、じつはとても贅沢で尊い状態です。",
+    sub: "安定は、次の飛躍の準備期間。\n「何もない」と感じるかもしれないけれど、内側では確実に何かが育っています。\n今は整えること、蓄えること、根を張ることに集中してください。",
+    menus: [
+      { name: "ボディマッサージ", reason: "じっくりと体をほぐし緩める" },
+      { name: "ヨサ", reason: "温めて、内側から整える" },
+      { name: "キャビラジオ波", reason: "代謝を上げ、巡りを良くする" },
+      { name: "スカルプト", reason: "体の土台をじっくり作る" }
+    ],
+    advice: "「安定は、退屈ではない。\nそれは、次の花が咲く前の、静かな土の時間。」",
+    next: "今は「頑張る」より「続ける」が大切な時期。\n小さな習慣を積み重ねることが、大きな変化に繋がります。\n自分を急かさず、今日一日を丁寧に生きてみてください。"
+  },
+  {
+    min: 22, max: 27,
+    type: "移行波動",
+    typeEn: "Transition Wave",
+    keywords: ["変化の入口", "揺らぎの時期", "手放しと受け取り"],
+    message: "今のあなたは、何かが変わろうとしている「移行期」にいます。\n古いものが手放され、新しいものがまだ届いていない、その狭間。\nなんとなく落ち着かない、ざわざわする感覚はありませんか？",
+    sub: "それは、あなたが次のステージへ移動しているサインです。\n今感じている不安定さは「後退」ではなく「変容」。\n無理に安定させようとしなくていい。揺れることを許してあげてください。",
+    menus: [
+      { name: "アロマリンパ", reason: "感情の流れを促し、手放しを助ける" },
+      { name: "ヨサ", reason: "温めて、変化への緊張を解きほぐす" },
+      { name: "フェイシャル", reason: "外側を整えることで内側も安定させる" },
+      { name: "脂肪冷却", reason: "不要なものを手放すサポートを" }
+    ],
+    advice: "「変化の入口は、いつも\n少し怖くて、少し眩しい。」",
+    next: "今は「答えを出すこと」より「感じること」を優先してください。\n焦って決断しなくていい。ただ、今の自分を観察してみてください。\n答えは、整った後に自然と見えてきます。"
+  },
+  {
+    min: 16, max: 21,
+    type: "整理波動",
+    typeEn: "Clearing Wave",
+    keywords: ["浄化期", "内省の時", "静かな転換点"],
+    message: "今のあなたは、たくさんのものを抱えて、少し疲れているかもしれません。\n感情も、思考も、体も、「もう少し軽くなりたい」と感じていませんか？\nそれは、内側が「整理の時間が欲しい」とサインを送っているのです。",
+    sub: "今は「前に進む」より「棚卸しをする」時期。\n何を持ち続けて、何を手放せばいいか。\n一度立ち止まって、自分の内側と向き合う時間を作ってみてください。\nそれだけで、波動は静かに上がっていきます。",
+    menus: [
+      { name: "ボディマッサージ", reason: "溜まった疲れと感情を解放する" },
+      { name: "アロマリンパ", reason: "リンパを流し、不要なものを排出" },
+      { name: "ヨサ", reason: "じんわり温めて、心身をデトックス" },
+      { name: "脂肪冷却", reason: "外側からも手放しのサポートを" }
+    ],
+    advice: "「手放すことは、失うことではない。\nより大切なもののための、スペースを作ること。」",
+    next: "今は「何かをやり遂げること」より「ただ休むこと」の方が価値があります。\n自分を責めないでください。この整理の時間が、次のあなたを作っています。\nブルースターに来て、ただ横になるだけでも。それで十分です。"
+  },
+  {
+    min: 10, max: 15,
+    type: "充電波動",
+    typeEn: "Recharge Wave",
+    keywords: ["深い休息期", "内側への回帰", "静けさの中に答えがある"],
+    message: "今のあなたは、深いところで充電が必要な状態にあります。\n長い間、誰かのために、何かのために頑張ってきたのではないでしょうか。\n疲れているのは、それだけ本気で生きてきた証です。",
+    sub: "今は「動かないこと」が最も賢い選択かもしれません。\n弱いのではない。ただ、今は受け取る番。\n一人で抱えなくていい。助けを求めることは、強さです。\nあなたには、ここから上がる力が必ずあります。",
+    menus: [
+      { name: "ボディマッサージ", reason: "まず体の緊張を丁寧に溶かしていく" },
+      { name: "ヨサ", reason: "体の芯から温め、安心感を取り戻す" },
+      { name: "アロマリンパ", reason: "五感を通じて、魂を癒す" },
+      { name: "美肌再生", reason: "ご褒美ケアで自分を慈しむ" }
+    ],
+    advice: "「底を知っている人は、\n本物の高みへ行ける。\nあなたの今は、決して終わりではない。」",
+    next: "今すぐ何かを変えようとしなくていいです。\nまず、一つだけ。「今日、自分を喜ばせることを一つやってみる」。\nブルースターに来ることが、その一つになれたら嬉しいです。"
+  },
+  {
+    min: 5, max: 9, // fallback（通常は10〜が最低）
+    type: "深息波動",
+    typeEn: "Deep Rest Wave",
+    keywords: ["根本的な休息", "全てを手放す", "ただ、在る"],
+    message: "今のあなたは、本当に疲れています。\nそれを認めることは、とても勇気のいることです。\n「もう限界かも」という声が聞こえているなら、それはあなたの魂の正直な声。",
+    sub: "一人で解決しようとしなくていい。\n何かを成し遂げなくていい。\n今は、ただ「在る」だけで十分です。\nあなたがここにいることだけで、十分な価値があります。",
+    menus: [
+      { name: "ボディマッサージ", reason: "ただ、緩めることだけを目的に" },
+      { name: "ヨサ", reason: "温かさの中で、ただ休む" },
+      { name: "アロマリンパ", reason: "言葉より先に、体から癒していく" },
+      { name: "フェイシャル", reason: "自分を大切にする、小さな一歩として" }
+    ],
+    advice: "「休むことは、逃げることではない。\nそれは、また歩くための、\n大切な準備。」",
+    next: "今は、一人で抱えないことが最も大切です。\n信頼できる人に話す。プロに体を任せる。\nブルースターに来ていただけたら、全力でそばにいます。\nあなたのことを、心から応援しています。"
+  }
+];
+
+let currentQ = 0;
+let scores = [];
+let totalScore = 0;
+
+function startQuiz() {
+  currentQ = 0;
+  scores = [];
+  totalScore = 0;
+  showScreen('screen-question');
+  renderQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+
+  document.getElementById('p-num').textContent = `Q ${currentQ + 1} / ${questions.length}`;
+  document.getElementById('p-pct').textContent = `${Math.round((currentQ / questions.length) * 100)}%`;
+  document.getElementById('q-category').textContent = q.category;
+  document.getElementById('q-text').textContent = q.text;
+
+  // progress track
+  const track = document.getElementById('progress-track');
+  track.innerHTML = '';
+  for (let i = 0; i < questions.length; i++) {
+    const seg = document.createElement('div');
+    seg.className = 'p-seg';
+    if (i < currentQ) seg.classList.add('done');
+    else if (i === currentQ) seg.classList.add('active');
+    track.appendChild(seg);
+  }
+
+  // options
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.textContent = opt.text;
+    btn.onclick = () => selectOption(opt.score, btn);
+    list.appendChild(btn);
+  });
+}
+
+function selectOption(score, btn) {
+  document.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  setTimeout(() => {
+    scores.push(score);
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showLoading();
+    }
+  }, 380);
+}
+
+function showLoading() {
+  showScreen('screen-loading');
+  setTimeout(() => showResult(), 2000);
+}
+
+function showResult() {
+  totalScore = scores.reduce((a, b) => a + b, 0);
+  const result = results.find(r => totalScore >= r.min && totalScore <= r.max) || results[results.length - 1];
+
+  // score ring animation
+  const arc = document.getElementById('score-arc');
+  const circumference = 239;
+  const ratio = totalScore / 40;
+  const offset = circumference - (circumference * ratio);
+
+  document.getElementById('score-num').textContent = totalScore;
+  document.getElementById('r-type-name').textContent = result.type;
+  document.getElementById('r-type-en').textContent = result.typeEn;
+  document.getElementById('r-message').textContent = result.message;
+  document.getElementById('r-sub').textContent = result.sub;
+  document.getElementById('r-advice').textContent = result.advice;
+  document.getElementById('r-next').textContent = result.next;
+
+  const kwRow = document.getElementById('r-keywords');
+  kwRow.innerHTML = '';
+  result.keywords.forEach(kw => {
+    const chip = document.createElement('span');
+    chip.className = 'keyword-chip';
+    chip.textContent = kw;
+    kwRow.appendChild(chip);
+  });
+
+  const menuGrid = document.getElementById('r-menus');
+  menuGrid.innerHTML = '';
+  result.menus.forEach(m => {
+    const item = document.createElement('div');
+    item.className = 'menu-item';
+    item.innerHTML = `<div class="menu-name">${m.name}</div><div class="menu-reason">${m.reason}</div>`;
+    menuGrid.appendChild(item);
+  });
+
+  showScreen('screen-result');
+
+  // trigger arc animation after render
+  requestAnimationFrame(() => {
+    setTimeout(() => { arc.style.strokeDashoffset = offset; }, 100);
+  });
+}
+
+function resetQuiz() {
+  showScreen('screen-start');
+}
+</script>
+</body>
+</html>
